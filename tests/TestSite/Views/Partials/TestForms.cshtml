@@ -1,0 +1,73 @@
+@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage
+@using Umbraco.Cms.Web.Website.Controllers
+@using Umbraco.Cms.Web.Common.Models
+@using Umbraco.Cms.Web.Website.Models
+@using TestSite.Controllers
+@inject Umbraco.Forms.Core.Services.IFormService FormService
+@inject Umbraco.Cms.Core.Security.IMemberManager MemberManager
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@addTagHelper *, Intastellar.Shield.Umbraco
+@{
+    var form = FormService.GetAtRoot().FirstOrDefault(f => f.Name == TestSite.Seed.TestSiteSeeder.FormName);
+    var member = await MemberManager.GetCurrentMemberAsync();
+}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><title>Shield test site</title>
+  <script src="/App_Plugins/UmbracoForms/assets/aspnet-client-validation/dist/aspnet-validation.min.js"></script>
+  <style>body{font-family:system-ui;max-width:900px;margin:2rem auto;padding:0 1rem}section{border:1px solid #ccc;border-radius:8px;padding:1rem;margin:1rem 0}label{display:block;margin:.5rem 0}input,textarea{width:100%;padding:.4rem}.err{color:#b00}.ok{color:#070}</style>
+</head>
+<body>
+<h1>Shield test site</h1>
+<p>Member: @(member?.UserName ?? "not logged in")</p>
+
+<section id="contact">
+  <h2>Custom Razor form (SurfaceController + [ValidateIntaShield])</h2>
+  @if (TempData["contact"] is string sent) { <p class="ok" id="contact-ok">@sent</p> }
+  @using (Html.BeginUmbracoForm<ContactSurfaceController>("Submit", null, new { id = "contact-form" }))
+  {
+    <div asp-validation-summary="ModelOnly" class="err" id="contact-errors"></div>
+    <label>Name <input name="Name" required></label>
+    <label>Email <input name="Email" type="email" required></label>
+    <label>Message <textarea name="Message" required></textarea></label>
+    <inta-shield action="contact" />
+    <button type="submit">Send</button>
+  }
+</section>
+
+<section id="login">
+  <h2>Member login</h2>
+  @using (Html.BeginUmbracoForm<UmbLoginController>("HandleLogin", new { RedirectUrl = "/" }, new { id = "login-form" }))
+  {
+    <div asp-validation-summary="All" class="err" id="login-errors"></div>
+    <label>Email <input name="loginModel.Username" required></label>
+    <label>Password <input name="loginModel.Password" type="password" required></label>
+    <inta-shield action="login" />
+    <button type="submit">Log in</button>
+  }
+</section>
+
+<section id="register">
+  <h2>Member registration</h2>
+  @using (Html.BeginUmbracoForm<UmbRegisterController>("HandleRegisterMember", new { RedirectUrl = "/", UsernameIsEmail = true }, new { id = "register-form" }))
+  {
+    <div asp-validation-summary="All" class="err" id="register-errors"></div>
+    <label>Name <input name="registerModel.Name" required></label>
+    <label>Email <input name="registerModel.Email" type="email" required></label>
+    <label>Password <input name="registerModel.Password" type="password" required></label>
+    <label>Confirm <input name="registerModel.ConfirmPassword" type="password" required></label>
+    <inta-shield action="register" />
+    <button type="submit">Register</button>
+  }
+</section>
+
+<section id="forms">
+  <h2>Umbraco Forms</h2>
+  @if (form is not null)
+  {
+    @await Component.InvokeAsync("RenderForm", new { formId = form.Id, theme = "default", includeScripts = true })
+  }
+</section>
+</body>
+</html>

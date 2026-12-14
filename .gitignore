@@ -1,0 +1,13 @@
+bin/
+obj/
+artifacts/
+node_modules/
+*.user
+.vs/
+.idea/
+tests/TestSite/umbraco/Data/
+tests/TestSite/umbraco/Logs/
+tests/TestSite/umbraco/models/
+tests/TestSite/appsettings.Local.json
+tests/TestSite/wwwroot/media/
+tests/e2e/*.png

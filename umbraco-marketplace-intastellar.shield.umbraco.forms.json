@@ -1,0 +1,40 @@
+{
+  "$schema": "https://marketplace.umbraco.com/umbraco-marketplace-schema.json",
+  "AuthorDetails": {
+    "Name": "Intastellar Solutions, International",
+    "Description": "EU-based privacy tools for websites: cookie consent, first-party analytics and Intastellar Shield.",
+    "Url": "https://www.intastellar.eu",
+    "ImageUrl": "https://raw.githubusercontent.com/Intastellar-Solutions-International/intastellar-shield-umbraco/main/assets/icon.png"
+  },
+  "Category": "Developer Tools",
+  "AlternateCategory": "Campaign & Marketing",
+  "LicenseTypes": [
+    "Free"
+  ],
+  "PackageType": "Integration",
+  "DocumentationUrl": "https://github.com/Intastellar-Solutions-International/intastellar-shield-umbraco#readme",
+  "IssueTrackerUrl": "https://github.com/Intastellar-Solutions-International/intastellar-shield-umbraco/issues",
+  "Screenshots": [
+    {
+      "ImageUrl": "https://raw.githubusercontent.com/Intastellar-Solutions-International/intastellar-shield-umbraco/main/docs/screenshots/umbraco-forms-field.png",
+      "Caption": "The Intastellar Shield field in the Umbraco Forms builder"
+    },
+    {
+      "ImageUrl": "https://raw.githubusercontent.com/Intastellar-Solutions-International/intastellar-shield-umbraco/main/docs/screenshots/backoffice-dashboard.png",
+      "Caption": "Settings → Intastellar Shield: keys, test connection and recent checks"
+    }
+  ],
+  "Tags": [
+    "spam protection",
+    "captcha",
+    "recaptcha alternative",
+    "forms",
+    "gdpr",
+    "privacy",
+    "members",
+    "umbraco forms"
+  ],
+  "Title": "Intastellar Shield for Umbraco Forms",
+  "Description": "An Intastellar Shield field for Umbraco Forms: invisible spam protection without puzzles or cookies, with the outcome stored on each entry.",
+  "IsSubPackageOf": "Intastellar.Shield.Umbraco"
+}

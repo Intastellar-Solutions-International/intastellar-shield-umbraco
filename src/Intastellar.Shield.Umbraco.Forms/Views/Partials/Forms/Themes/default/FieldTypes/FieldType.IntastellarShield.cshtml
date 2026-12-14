@@ -1,0 +1,7 @@
+@using Umbraco.Forms.Web
+@model Umbraco.Forms.Web.Models.FieldViewModel
+@addTagHelper *, Intastellar.Shield.Umbraco
+@{
+    var action = Model.GetSettingValue<string>("FormAction", string.Empty)?.Trim();
+}
+<inta-shield action="@(string.IsNullOrEmpty(action) ? null : action)" />

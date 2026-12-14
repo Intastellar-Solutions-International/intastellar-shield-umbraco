@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AddRazorSupportForMvc>true</AddRazorSupportForMvc>
+    <StaticWebAssetBasePath>/</StaticWebAssetBasePath>
+    <RootNamespace>Intastellar.Shield.Umbraco</RootNamespace>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <PackageId>Intastellar.Shield.Umbraco</PackageId>
+    <Title>Intastellar Shield for Umbraco</Title>
+    <Product>Intastellar Shield</Product>
+    <Description>Spam protection for Umbraco forms without puzzles or cookies: custom Razor forms, member login and registration. Add Intastellar.Shield.Umbraco.Forms for Umbraco Forms.</Description>
+    <PackageTags>umbraco;umbraco-marketplace;spam;captcha;forms;security</PackageTags>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591;CS1573</NoWarn>
+    <!-- Transitive packages come from the Umbraco 17.0.0 floor; the host site resolves newer ones. -->
+    <NuGetAuditMode>direct</NuGetAuditMode>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <PackageReference Include="Umbraco.Cms.Web.Website" />
+    <PackageReference Include="Umbraco.Cms.Api.Management" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="..\..\README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
+</Project>

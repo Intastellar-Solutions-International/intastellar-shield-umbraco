@@ -1,0 +1,33 @@
+# Push a tag like v1.0.0-beta.1 to publish both packages to NuGet.org.
+# Needs the repository secret NUGET_API_KEY (nuget.org → API Keys, scoped to Intastellar.Shield.*).
+# The Umbraco Marketplace picks tagged packages up within 24 hours.
+name: Release
+on:
+  push:
+    tags: ["v*"]
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Check the tag matches the version
+        run: |
+          version=$(sed -n 's:.*<Version>\(.*\)</Version>.*:\1:p' Directory.Build.props)
+          [ "v$version" = "$GITHUB_REF_NAME" ] || { echo "Tag $GITHUB_REF_NAME doesn't match Version $version"; exit 1; }
+      - run: dotnet pack -c Release -o artifacts
+      - run: dotnet nuget push "artifacts/*.nupkg" --api-key "${{ secrets.NUGET_API_KEY }}" --source https://api.nuget.org/v3/index.json --skip-duplicate
+      - name: Ask the Marketplace to sync now
+        run: |
+          for id in Intastellar.Shield.Umbraco Intastellar.Shield.Umbraco.Forms; do
+            curl -fsS -X POST https://functions.marketplace.umbraco.com/api/InitiateSinglePackageSyncFunction \
+              -H 'Content-Type: application/json' -d "{\"PackageId\": \"$id\"}" || true
+            sleep 61
+          done
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: artifacts/*.nupkg
+          prerelease: ${{ contains(github.ref_name, '-') }}
+          generate_release_notes: true

@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AddRazorSupportForMvc>true</AddRazorSupportForMvc>
+    <StaticWebAssetBasePath>/</StaticWebAssetBasePath>
+    <RootNamespace>Intastellar.Shield.Umbraco.Forms</RootNamespace>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <PackageId>Intastellar.Shield.Umbraco.Forms</PackageId>
+    <Title>Intastellar Shield for Umbraco Forms</Title>
+    <Product>Intastellar Shield</Product>
+    <Description>An "Intastellar Shield" field type for Umbraco Forms: spam protection without puzzles or cookies.</Description>
+    <PackageTags>umbraco;umbraco-marketplace;umbraco-forms;spam;captcha;forms</PackageTags>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <NuGetAuditMode>direct</NuGetAuditMode>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Intastellar.Shield.Umbraco\Intastellar.Shield.Umbraco.csproj" />
+    <PackageReference Include="Umbraco.Forms.Core.Providers" />
+    <PackageReference Include="Umbraco.Cms.Web.Website" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="..\..\README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
+</Project>

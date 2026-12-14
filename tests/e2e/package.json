@@ -1,0 +1,8 @@
+{
+  "name": "intastellar-shield-umbraco-e2e",
+  "private": true,
+  "description": "Real-browser checks for Intastellar Shield for Umbraco against tests/TestSite.",
+  "type": "module",
+  "scripts": { "test": "node forms.mjs" },
+  "devDependencies": { "playwright": "1.57.0" }
+}

@@ -1,0 +1,17 @@
+<Project>
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    <UmbracoAppLocalIcuVersion Condition="'$(UmbracoAppLocalIcuVersion)' == ''">72.1.0.3</UmbracoAppLocalIcuVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Test site: the current 17 LTS. -->
+    <PackageVersion Include="Umbraco.Cms" Version="17.9.0" />
+    <!-- Libraries: a range, so NuGet builds against 17.0.0 and the packages install on 17, 18 and 19. -->
+    <PackageVersion Include="Umbraco.Cms.Web.Website" Version="[17.0.0, 20.0.0)" />
+    <PackageVersion Include="Umbraco.Cms.Api.Management" Version="[17.0.0, 20.0.0)" />
+    <PackageVersion Include="Umbraco.Cms.DevelopmentMode.Backoffice" Version="17.9.0" />
+    <PackageVersion Include="Umbraco.Forms" Version="17.7.2" />
+    <PackageVersion Include="Umbraco.Forms.Core.Providers" Version="[17.0.0, 20.0.0)" />
+    <PackageVersion Include="Microsoft.ICU.ICU4C.Runtime" Version="$(UmbracoAppLocalIcuVersion)" />
+  </ItemGroup>
+</Project>

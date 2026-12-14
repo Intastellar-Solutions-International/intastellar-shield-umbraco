@@ -1,0 +1,15 @@
+{
+  "$schema": "../../umbraco-package-schema.json",
+  "id": "Intastellar.Shield.Umbraco.Forms",
+  "name": "Intastellar Shield for Umbraco Forms",
+  "version": "1.0.0-beta.1",
+  "allowTelemetry": true,
+  "extensions": [
+    {
+      "type": "formsFieldPreview",
+      "alias": "Intastellar.Shield.Forms.FieldPreview",
+      "name": "Intastellar Shield field preview",
+      "element": "/App_Plugins/IntastellarShieldForms/field-preview.js"
+    }
+  ]
+}
