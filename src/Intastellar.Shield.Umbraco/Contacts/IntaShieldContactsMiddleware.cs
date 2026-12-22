@@ -55,11 +55,13 @@ public sealed class IntaShieldContactsMiddleware(RequestDelegate next, IOptionsM
         {
             if (IntaShieldContactRewriter.IsPage(html))
             {
-                var found = IntaShieldContactRewriter.FindContacts(html);
+                // Schema markup first: it needs no request.
+                output = IntaShieldContactRewriter.ProtectSchema(html);
+                var found = IntaShieldContactRewriter.FindContacts(output);
                 if (found.Count > 0)
                 {
                     var sealedContacts = await sealer.SealAsync(found, context.RequestAborted);
-                    output = IntaShieldContactRewriter.Rewrite(html, sealedContacts, o.SiteKey!, o.ScriptUrl, o.ContactEmailText, o.ContactPhoneText);
+                    output = IntaShieldContactRewriter.Rewrite(output, sealedContacts, o.SiteKey!, o.ScriptUrl, o.ContactEmailText, o.ContactPhoneText, o.ContactBadge);
                 }
             }
         }

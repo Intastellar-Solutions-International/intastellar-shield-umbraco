@@ -157,6 +157,9 @@ Shield script shows to visitors after its bot check, so address scrapers reading
 see them. Links keep their own text ("Email us"); links and text that showed the address show
 "Show email address" / "Show phone number" until it's revealed.
 
+In schema markup (`<script type="application/ld+json">`) the `@` of each email address is written as
+the JSON escape `\u0040`: search engines read the same address, scrapers searching the HTML don't.
+
 Left alone: the backoffice, previews, non-HTML responses, compressed responses (put response
 compression outside Umbraco, as usual), and addresses in `<head>`, `<script>`, `<style>`,
 `<textarea>` and attributes. Each address is encrypted once by Intastellar and cached in memory;
@@ -166,9 +169,15 @@ if that fails, pages go out unchanged and it tries again after 10 minutes.
 "IntaShield": {
   "ProtectContacts": true,
   "ContactEmailText": "Vis e-mailadresse",
-  "ContactPhoneText": "Vis telefonnummer"
+  "ContactPhoneText": "Vis telefonnummer",
+  "ContactBadge": true
 }
 ```
+
+Every protected address says so by itself: the Shield symbol while it waits for a click, and
+"Protected by Intastellar Shield" on hover. `ContactBadge` also puts the badge at the end of the
+page's last `<footer>`; to place it yourself, put `<div class="inta-shield-badge"></div>` in a
+template.
 
 ## Test keys
 

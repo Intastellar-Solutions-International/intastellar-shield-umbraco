@@ -23,6 +23,19 @@ public static partial class IntaShieldContactRewriter
     [GeneratedRegex(EmailPattern)]
     private static partial Regex EmailRegex();
 
+    [GeneratedRegex(@"(<script\b[^>]*\btype\s*=\s*[""']?application/ld\+json[""']?[^>]*>)(.*?)(</script>)", RegexOptions.IgnoreCase | RegexOptions.Singleline)]
+    private static partial Regex SchemaRegex();
+
+    /// <summary>
+    /// Email addresses in schema markup (&lt;script type="application/ld+json"&gt;) with their @ written as the
+    /// JSON escape \u0040: the same address to search engines, which read the JSON, but no longer a
+    /// name@domain that scrapers searching the HTML pick up. Returns the same string when there's nothing to change.
+    /// </summary>
+    public static string ProtectSchema(string html) =>
+        SchemaRegex().Replace(html, s => s.Groups[2].Value.Contains('@')
+            ? s.Groups[1].Value + EmailRegex().Replace(s.Groups[2].Value, e => e.Value.Replace("@", "\\u0040")) + s.Groups[3].Value
+            : s.Value);
+
     [GeneratedRegex(@"(<!--.*?-->|<[^>]*>)", RegexOptions.Singleline)]
     private static partial Regex TagRegex();
 
@@ -61,12 +74,15 @@ public static partial class IntaShieldContactRewriter
         return values.Where(v => v.Length > 0).Distinct(StringComparer.Ordinal).ToList();
     }
 
+    /// <summary>The widget draws "Protected by Intastellar Shield" in this element.</summary>
+    public const string Badge = "<div class=\"inta-shield-badge\"></div>";
+
     /// <summary>
     /// The page with each sealed address replaced, and the Shield script added when the page
     /// doesn't load it yet. Addresses missing from <paramref name="sealedContacts"/> stay as they are.
     /// </summary>
     public static string Rewrite(string html, IReadOnlyDictionary<string, IntaShieldSealedContact> sealedContacts, string siteKey,
-        string scriptUrl, string emailText, string phoneText)
+        string scriptUrl, string emailText, string phoneText, bool footerBadge = false)
     {
         if (sealedContacts.Count == 0) return html;
         string Placeholder(string type) => type == "email" ? emailText : phoneText;
@@ -104,7 +120,15 @@ public static partial class IntaShieldContactRewriter
         }
         html = sb.ToString();
 
-        if (html.Contains("inta-shield-contact", StringComparison.Ordinal) && !html.Contains(scriptUrl, StringComparison.Ordinal))
+        var protectedAny = html.Contains("inta-shield-contact", StringComparison.Ordinal);
+        if (protectedAny && footerBadge && !html.Contains("inta-shield-badge", StringComparison.Ordinal))
+        {
+            var pos = html.LastIndexOf("</footer>", StringComparison.OrdinalIgnoreCase);
+            if (pos < 0) pos = html.LastIndexOf("</body>", StringComparison.OrdinalIgnoreCase);
+            html = pos < 0 ? html + Badge : html.Insert(pos, Badge);
+        }
+
+        if (protectedAny && !html.Contains(scriptUrl, StringComparison.Ordinal))
         {
             var script = $"<script src=\"{WebUtility.HtmlEncode(scriptUrl)}\" data-sitekey=\"{key}\" async defer></script>";
             var pos = html.LastIndexOf("</body>", StringComparison.OrdinalIgnoreCase);

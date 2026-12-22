@@ -46,6 +46,14 @@ public sealed partial class IntaShieldOptions
     /// </summary>
     public bool ProtectContacts { get; set; } = true;
 
+    /// <summary>
+    /// On pages with protected contacts, add the "Protected by Intastellar Shield" badge at the end of the
+    /// last &lt;footer&gt; (or before &lt;/body&gt;). Default false. Protected contacts always say so on hover;
+    /// for the badge elsewhere, put &lt;div class="inta-shield-badge"&gt;&lt;/div&gt; in a template (it's drawn on
+    /// pages that load the Shield script: with a protected form or contact).
+    /// </summary>
+    public bool ContactBadge { get; set; }
+
     /// <summary>What a protected email address shows until it's revealed.</summary>
     public string ContactEmailText { get; set; } = "Show email address";
 
