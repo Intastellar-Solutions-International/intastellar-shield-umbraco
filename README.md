@@ -149,6 +149,27 @@ last page of multi-page forms). Field settings:
 
 The content check sends the form's fields by alias, without fields marked as sensitive data.
 
+## 5. Email addresses and phone numbers (automatic)
+
+On by default once both keys are set. Every page the site sends is checked for `mailto:` and
+`tel:` links and email addresses in the text. They're replaced with encrypted versions that the
+Shield script shows to visitors after its bot check, so address scrapers reading the HTML never
+see them. Links keep their own text ("Email us"); links and text that showed the address show
+"Show email address" / "Show phone number" until it's revealed.
+
+Left alone: the backoffice, previews, non-HTML responses, compressed responses (put response
+compression outside Umbraco, as usual), and addresses in `<head>`, `<script>`, `<style>`,
+`<textarea>` and attributes. Each address is encrypted once by Intastellar and cached in memory;
+if that fails, pages go out unchanged and it tries again after 10 minutes.
+
+```json
+"IntaShield": {
+  "ProtectContacts": true,
+  "ContactEmailText": "Vis e-mailadresse",
+  "ContactPhoneText": "Vis telefonnummer"
+}
+```
+
 ## Test keys
 
 For staging and automated tests. They work on any domain, need no account and never show up in the statistics.

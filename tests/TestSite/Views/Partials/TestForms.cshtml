@@ -69,5 +69,12 @@
     @await Component.InvokeAsync("RenderForm", new { formId = form.Id, theme = "default", includeScripts = true })
   }
 </section>
+
+@* Protected contacts (IntaShield:ProtectContacts): the middleware replaces these before the page is sent. *@
+<footer id="contacts">
+  <p>Write to info@@example.com or <a class="btn" href="mailto:sales@@example.com">email sales</a>.</p>
+  <p><a href="tel:+4512345678">+45 12 34 56 78</a></p>
+  <script>window.__contactInScript = "info@@example.com";</script>
+</footer>
 </body>
 </html>

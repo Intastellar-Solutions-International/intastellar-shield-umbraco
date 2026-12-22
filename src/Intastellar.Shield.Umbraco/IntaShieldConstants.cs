@@ -11,6 +11,7 @@ public static class IntaShieldConstants
 
     public const string DefaultScriptUrl = "https://shield.cdn.intastellar.eu/shield";
     public const string DefaultVerifyUrl = "https://analytics.consentsmanagement.com/api/shield-siteverify";
+    public const string DefaultSealUrl = "https://analytics.consentsmanagement.com/api/shield-seal";
     public const string DashboardUrl = "https://www.intastellarconsents.com/shield/activity";
 
     /// <summary>Hidden field the widget fills with the single-use token.</summary>

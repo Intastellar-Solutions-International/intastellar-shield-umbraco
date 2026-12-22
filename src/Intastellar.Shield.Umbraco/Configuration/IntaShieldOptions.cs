@@ -39,6 +39,22 @@ public sealed partial class IntaShieldOptions
     /// <summary>Check Umbraco's member registration (UmbRegisterController). Put &lt;inta-shield /&gt; in the form first. Default false.</summary>
     public bool ProtectMemberRegistration { get; set; }
 
+    /// <summary>
+    /// Hide the email addresses and phone numbers on the site's pages from address scrapers: mailto: and
+    /// tel: links and addresses in the text are sent encrypted and shown to visitors by the Shield script.
+    /// Default true.
+    /// </summary>
+    public bool ProtectContacts { get; set; } = true;
+
+    /// <summary>What a protected email address shows until it's revealed.</summary>
+    public string ContactEmailText { get; set; } = "Show email address";
+
+    /// <summary>What a protected phone number shows until it's revealed.</summary>
+    public string ContactPhoneText { get; set; } = "Show phone number";
+
+    /// <summary>Override the seal URL (for a local API or a test stub).</summary>
+    public string SealUrl { get; set; } = IntaShieldConstants.DefaultSealUrl;
+
     /// <summary>Message shown when a submission is rejected.</summary>
     public string ErrorMessage { get; set; } = "Your message couldn't be sent. Please try again.";
 

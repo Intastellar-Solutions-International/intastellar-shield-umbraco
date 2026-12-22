@@ -1,12 +1,15 @@
 using Intastellar.Shield.Umbraco.Configuration;
+using Intastellar.Shield.Umbraco.Contacts;
 using Intastellar.Shield.Umbraco.Filters;
 using Intastellar.Shield.Umbraco.Logging;
 using Intastellar.Shield.Umbraco.Verification;
+using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Umbraco.Cms.Core.Composing;
 using Umbraco.Cms.Core.DependencyInjection;
+using Umbraco.Cms.Web.Common.ApplicationBuilder;
 
 namespace Intastellar.Shield.Umbraco.Composing;
 
@@ -32,6 +35,12 @@ public static class IntaShieldUmbracoBuilderExtensions
         builder.Services.TryAddSingleton<IIntaShieldCheckLog, IntaShieldCheckLog>();
         builder.Services.TryAddTransient<IIntaShieldVerifier, IntaShieldVerifier>();
         builder.Services.Configure<MvcOptions>(mvc => mvc.Filters.Add<IntaShieldMemberFilter>());
+        // Protected contacts (IntaShield:ProtectContacts): wraps the whole page pipeline, so it sees the finished HTML.
+        builder.Services.TryAddSingleton<IIntaShieldContactSealer, IntaShieldContactSealer>();
+        builder.Services.Configure<UmbracoPipelineOptions>(pipeline => pipeline.AddFilter(new UmbracoPipelineFilter("IntastellarShieldContacts")
+        {
+            PrePipeline = app => app.UseMiddleware<IntaShieldContactsMiddleware>(),
+        }));
         return builder;
     }
 }

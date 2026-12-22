@@ -1,7 +1,7 @@
 <Project>
   <!-- Shared NuGet metadata for both packages. -->
   <PropertyGroup>
-    <Version>1.0.0-beta.1</Version>
+    <Version>1.0.0-beta.2</Version>
     <Authors>Intastellar Solutions, International</Authors>
     <Company>Intastellar Solutions, International</Company>
     <Copyright>© Intastellar Solutions, International</Copyright>
